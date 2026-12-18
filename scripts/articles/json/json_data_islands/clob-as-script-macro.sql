@@ -14,7 +14,7 @@ end;
 
 
 with 
-function script_clob(input_clob in clob, max_linesize in number default 50) return varchar2 sql_macro(table)
+function script_clob(input_clob in clob, max_linesize in number default 2500) return varchar2 sql_macro(table)
 is
 begin
 
@@ -64,7 +64,7 @@ base as (
 select to_clob(rpad('!',1009, '99 red balloons!')) as input
 )
 select c.chunk_script
-from base b cross apply (select * from script_clob(b.input, 50)) c
+from base b cross apply (select * from script_clob(b.input, 100)) c
 order by c.chunk#
 /
 

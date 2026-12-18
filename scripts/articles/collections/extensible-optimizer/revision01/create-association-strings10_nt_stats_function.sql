@@ -1,0 +1,3 @@
+
+associate statistics with functions strings10_nt_stats_function using strings10_nt_stats_object
+/

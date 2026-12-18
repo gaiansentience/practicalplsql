@@ -13,9 +13,13 @@ end;
 
 with base as (
     select 
-        to_clob(rpad('!',1009, '99 red balloons!')) as input
-        , 50 as max_chunk
-    from dual
+        to_clob(rpad(base_text,length(base_text) * 99, base_text)) as input
+        , length(base_text) * 22 as max_chunk
+    from (
+        select 
+            '99 red balloons!' as base_text
+        --from dual
+        )
     
 ), script_chunks as (
     select
@@ -26,16 +30,19 @@ with base as (
         as chunk_script
     from (
         select chunk#, chunksize, offset, chunk_text
-            , json{chunk#, chunksize, offset} as chunk_info
+            , json{chunk#, chunkCount, chunkSize, offset} as chunk_info
         from (
             select 
                 row_number() over (order by c.chunk_offset) as chunk#
+                , count(*) over () as chunkCount
                 , c.chunk_length as chunksize
                 , c.chunk_offset as offset
                 , c.chunk_text
             from 
                 base b
-                cross apply vector_chunks(b.input by characters max 50 split none) c
+                cross apply 
+                vector_chunks(b.input by words max 10 split by custom('!')) c
+                
                 )
         ) g --get_chunks
 )

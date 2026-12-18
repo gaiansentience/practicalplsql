@@ -1,0 +1,34 @@
+
+Type NUMBERS_NESTED_TABLE compiled
+
+fetched 2 rows
+SQL_ID  2p2dzh5ka3jp9, child number 0
+-------------------------------------
+SELECT /*+ gather_plan_statistics */ NT_X.COLUMN_VALUE AS X FROM TABLE( 
+NUMBERS_NESTED_TABLE(6, 7, 42) ) NT_X WHERE NT_X.COLUMN_VALUE IN ( 
+SELECT NT_Y.COLUMN_VALUE FROM TABLE( NUMBERS_NESTED_TABLE(3, 6, 9, 42) 
+) NT_Y)
+ 
+Plan hash value: 1859684064
+ 
+--------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                              | Name | Starts | E-Rows | A-Rows |   A-Time   |  OMem |  1Mem | Used-Mem |
+--------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                       |      |      1 |        |      2 |00:00:00.01 |       |       |          |
+|*  1 |  HASH JOIN SEMI                        |      |      1 |     82 |      2 |00:00:00.01 |  2078K|  2078K|  821K (0)|
+|   2 |   COLLECTION ITERATOR CONSTRUCTOR FETCH|      |      1 |   8168 |      3 |00:00:00.01 |       |       |          |
+|   3 |   COLLECTION ITERATOR CONSTRUCTOR FETCH|      |      1 |   8168 |      4 |00:00:00.01 |       |       |          |
+--------------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   1 - access(VALUE(KOKBF$)=VALUE(KOKBF$))
+ 
+
+
+PL/SQL procedure successfully completed.
+
+
+Type NUMBERS_NESTED_TABLE dropped.
+

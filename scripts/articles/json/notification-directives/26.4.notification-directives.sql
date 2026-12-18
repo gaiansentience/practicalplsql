@@ -7,7 +7,12 @@ select * from user_role_privs;
 
 
 --connect as sys
---grant create notification directive to cloud_practicalplsql;
+--
+--grant create notification directive to devgym;
+--grant create notification directive to practicalplsql;
+--grant create notification directive to dev_vector;
+
+--alter system set enable_goldengate_replication = true scope = both;
 
 --enable_goldengate_replication init parameter must be true
   /*
@@ -46,7 +51,7 @@ select * from user_role_privs;
 ---outline:  create test table   create notification  insert/update/delete data with interspersed commits
 
 
-create table ecosystem(
+create table if not exists ecosystem(
     id integer generated always as identity primary key,
     common_name varchar2(100),
     species varchar2(100),
@@ -72,19 +77,28 @@ retention 1 minutes
 
 insert into ecosystem(common_name, species, genus, info)
 values 
-('rose','rosie', 'rosa', json('{"role":["o2 producer","co2 consumer"]}')),
-('goldfish', 'fishie', 'fishae', json('{"role":["co2 producer","o2 consumer"]}'))
+('rose','rosie', 'rosa', json('{"produces":["o2"], "consumes":["co2","nitrogen"]}')),
+('goldfish', 'fishie', 'fishae', json('produces":["co2","nitrogen"], "consumes":["o2"]}'))
 /
 
 commit;
+
+begin
+
+for i in 1..3 loop
 
 update ecosystem
 set species = 'rosaceae' where common_name = 'rose';
 
 update ecosystem
-set species = 'ithys' where common_name = 'fish';
+set species = 'icthys' where common_name = 'goldfish';
 
 commit;
+
+end loop;
+
+end;
+/
 
 select * from ecosystem;
 
@@ -102,9 +116,9 @@ where
         where object_type = 'TABLE' and object_name = 'ECOSYSTEM'
     );
 
-select * from COMMIT_SCN_LOG_335799$;
+select * from COMMIT_SCN_LOG_79722$;
 
-select * from COMMIT_SCN_LOG_PARTITIONS_335799$;
+select * from COMMIT_SCN_LOG_PARTITIONS_79722$;
 
 
 

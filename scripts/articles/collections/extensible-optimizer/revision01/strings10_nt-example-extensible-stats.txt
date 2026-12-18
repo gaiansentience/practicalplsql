@@ -1,0 +1,61 @@
+
+Type STRINGS10_NT compiled
+
+
+Procedure PRINT_EXECUTION_PLAN compiled
+
+
+Function STRINGS10_NT_STATS_FUNCTION compiled
+
+
+Type STRINGS10_NT_STATS_OBJECT compiled
+
+
+Type Body STRINGS10_NT_STATS_OBJECT compiled
+
+
+Statistics WITH succeeded.
+
+fetched 2 rows
+SQL_ID  a9qgm1xf35bxy, child number 0
+-------------------------------------
+SELECT /*+ gather_plan_statistics */ NT_X.COLUMN_VALUE AS X FROM TABLE( 
+STRINGS10_NT_STATS_FUNCTION(STRINGS10_NT(6, 7, 42)) ) NT_X WHERE 
+NT_X.COLUMN_VALUE IN ( SELECT NT_Y.COLUMN_VALUE FROM TABLE( 
+STRINGS10_NT_STATS_FUNCTION(STRINGS10_NT(3, 6, 9, 42)) ) NT_Y)
+ 
+Plan hash value: 1145586207
+ 
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                          | Name                        | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                   |                             |      1 |        |      2 |00:00:00.01 |      35 |       |       |          |
+|*  1 |  HASH JOIN SEMI                    |                             |      1 |      3 |      2 |00:00:00.01 |      35 |  2278K|  2278K|  831K (0)|
+|   2 |   COLLECTION ITERATOR PICKLER FETCH| STRINGS10_NT_STATS_FUNCTION |      1 |      3 |      3 |00:00:00.01 |      35 |       |       |          |
+|   3 |   COLLECTION ITERATOR PICKLER FETCH| STRINGS10_NT_STATS_FUNCTION |      1 |      4 |      4 |00:00:00.01 |       0 |       |       |          |
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   1 - access(VALUE(KOKBF$)=VALUE(KOKBF$))
+ 
+
+
+PL/SQL procedure successfully completed.
+
+
+Statistics FROM succeeded.
+
+
+Type STRINGS10_NT_STATS_OBJECT dropped.
+
+
+Function STRINGS10_NT_STATS_FUNCTION dropped.
+
+
+Procedure PRINT_EXECUTION_PLAN dropped.
+
+
+Type STRINGS10_NT dropped.
+

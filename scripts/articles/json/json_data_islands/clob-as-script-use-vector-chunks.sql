@@ -14,7 +14,7 @@ end;
 with base as (
     select 
         to_clob(rpad('!',1009, '99 red balloons!')) as input
-        , 50 as max_chunk
+        , 100 as max_chunk
     from dual
     
 ), get_chunks as (

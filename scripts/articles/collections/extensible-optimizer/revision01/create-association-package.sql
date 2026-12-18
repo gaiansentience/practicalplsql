@@ -1,0 +1,2 @@
+associate statistics with packages util_collection_stats using collection_stats_object
+/
